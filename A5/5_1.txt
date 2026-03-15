@@ -1,0 +1,127 @@
+Q1) Create Student class with data members
+RollNo
+Name
+Course
+and implement following
+• Default constructor
+• Parameterized constructor
+• Destructor
+• Function to accept data
+• Function for display data
+• Write main function and create array of students pointer and store data of multiple students
+in array.
+• Write Function to find student by Roll No
+
+
+#include <iostream>
+using namespace std;
+
+class Student
+{
+private:
+    int rollNo;
+    string name;
+    string course;
+
+public:
+
+    // Default constructor
+    Student()
+    {
+        rollNo = 0;
+        name = "";
+        course = "";
+    }
+
+    // Parameterized constructor
+    Student(int r, string n, string c)
+    {
+        rollNo = r;
+        name = n;
+        course = c;
+    }
+
+    // Destructor
+    ~Student()
+    {
+        cout << "Destructor called for Roll No: " << rollNo << endl;
+    }
+
+    // Accept function
+    void accept()
+    {
+        cout << "Enter Roll No: ";
+        cin >> rollNo;
+
+        cout << "Enter Name: ";
+        cin >> name;
+
+        cout << "Enter Course: ";
+        cin >> course;
+    }
+
+    // Display function
+    void display()
+    {
+        cout << "Roll No: " << rollNo << endl;
+        cout << "Name: " << name << endl;
+        cout << "Course: " << course << endl;
+    }
+
+    int getRollNo()
+    {
+        return rollNo;
+    }
+};
+
+// Function to find student by Roll No
+void findStudent(Student arr[], int size, int roll)
+{
+    for(int i = 0; i < size; i++)
+    {
+        if(arr[i].getRollNo() == roll)
+        {
+            cout << "\nStudent Found:\n";
+            arr[i].display();
+            return;
+        }
+    }
+
+    cout << "Student not found\n";
+}
+
+int main()
+{
+    int size;
+
+    cout << "Enter number of students: ";
+    cin >> size;
+
+    Student *arr = new Student[size];   // dynamic array
+
+    // Accept data
+    for(int i = 0; i < size; i++)
+    {
+        cout << "\nEnter details for student " << i+1 << endl;
+        arr[i].accept();
+    }
+
+    // Display data
+    cout << "\nStudent Details\n";
+    for(int i = 0; i < size; i++)
+    {
+        arr[i].display();
+        cout << endl;
+    }
+
+    // Search student
+    int roll;
+    cout << "Enter Roll No to search: ";
+    cin >> roll;
+
+    findStudent(arr, size, roll);
+
+    delete[] arr; // free memory
+
+    return 0;
+}

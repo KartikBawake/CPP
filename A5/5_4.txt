@@ -1,0 +1,116 @@
+Q4. Create Your own String class (Use class name as MyString) with data members
+
+char * p;
+int size;
+
+Allocate memory dynamically for pointer and get size from user.
+Implement followings
+• Default constructor
+• Parameterized constructor
+• Copy Constructor
+• Destructor for clean-up (use delete compulsory)
+• Display function.
+• Separate header and implementation files
+
+
+[MYSTRING.H file]
+#ifndef MYSTRING_H
+#define MYSTRING_H
+
+#include <iostream>
+using namespace std;
+
+class MyString
+{
+private:
+    char *p;
+    int size;
+
+public:
+    // Constructors
+    MyString();
+    MyString(int);
+
+    // Copy Constructor
+    MyString(const MyString &);
+
+    // Destructor
+    ~MyString();
+
+    // Functions
+    void accept();
+    void display();
+};
+
+#endif
+
+
+[MYSTRING.CPP]
+#include "MyString.h"
+#include <cstring>
+
+// Default Constructor
+MyString::MyString()
+{
+    size = 0;
+    p = NULL;
+}
+
+// Parameterized Constructor
+MyString::MyString(int s)
+{
+    size = s;
+    p = new char[size];
+}
+
+// Copy Constructor
+MyString::MyString(const MyString &obj)
+{
+    size = obj.size;
+    p = new char[size];
+    strcpy(p, obj.p);
+}
+
+// Destructor
+MyString::~MyString()
+{
+    delete[] p;
+}
+
+// Accept String
+void MyString::accept()
+{
+    cout << "Enter string: ";
+    cin >> p;
+}
+
+// Display String
+void MyString::display()
+{
+    cout << "String: " << p << endl;
+}
+
+
+[MAIN.CPP]
+#include "MyString.h"
+
+int main()
+{
+    int size;
+
+    cout << "Enter size of string: ";
+    cin >> size;
+
+    MyString s1(size);
+
+    s1.accept();
+    s1.display();
+
+    // Copy Constructor
+    MyString s2 = s1;
+
+    cout << "Copied String:\n";
+    s2.display();
+
+    return 0;
+}

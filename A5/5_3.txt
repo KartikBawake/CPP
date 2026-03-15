@@ -1,0 +1,159 @@
+3. Create Date class with data members
+dd
+mm
+yyyy
+and implement following
+• Default constructor
+• Parameterized constructor
+• Destructor
+• Function to find out difference between two dates
+• Function to compare dates
+• Separate header and implementation files
+• Overlaod ==, !=, +, - operator
+
+[DATE.h FILE]
+#ifndef DATE_H
+#define DATE_H
+
+#include <iostream>
+using namespace std;
+
+class Date
+{
+private:
+    int dd;
+    int mm;
+    int yyyy;
+
+public:
+    // Constructors
+    Date();
+    Date(int, int, int);
+
+    // Destructor
+    ~Date();
+
+    // Display function
+    void display();
+
+    // Operator Overloading
+    bool operator==(Date);
+    bool operator!=(Date);
+    int operator-(Date);
+    Date operator+(int);
+};
+
+#endif
+
+
+
+[DATE.CPP FILE]
+#include "Date.h"
+
+// Default Constructor
+Date::Date()
+{
+    dd = 0;
+    mm = 0;
+    yyyy = 0;
+}
+
+// Parameterized Constructor
+Date::Date(int d, int m, int y)
+{
+    dd = d;
+    mm = m;
+    yyyy = y;
+}
+
+// Destructor
+Date::~Date()
+{
+}
+
+// Display
+void Date::display()
+{
+    cout << dd << "/" << mm << "/" << yyyy << endl;
+}
+
+// Compare ==
+bool Date::operator==(Date d)
+{
+    return (dd == d.dd && mm == d.mm && yyyy == d.yyyy);
+}
+
+// Compare !=
+bool Date::operator!=(Date d)
+{
+    return !(*this == d);
+}
+
+// Difference between two dates (simple difference in days)
+int Date::operator-(Date d)
+{
+    int days1 = dd + mm*30 + yyyy*365;
+    int days2 = d.dd + d.mm*30 + d.yyyy*365;
+
+    return abs(days1 - days2);
+}
+
+// Add days to date
+Date Date::operator+(int days)
+{
+    Date temp;
+
+    temp.dd = dd + days;
+    temp.mm = mm;
+    temp.yyyy = yyyy;
+
+    while(temp.dd > 30)
+    {
+        temp.dd -= 30;
+        temp.mm++;
+
+        if(temp.mm > 12)
+        {
+            temp.mm = 1;
+            temp.yyyy++;
+        }
+    }
+
+    return temp;
+}
+
+
+[MAIN.CPP FILE]
+#include "Date.h"
+
+int main()
+{
+    Date d1(10,3,2026);
+    Date d2(15,3,2026);
+
+    cout<<"Date 1: ";
+    d1.display();
+
+    cout<<"Date 2: ";
+    d2.display();
+
+    // Compare
+    if(d1 == d2)
+        cout<<"Dates are equal\n";
+    else
+        cout<<"Dates are not equal\n";
+
+    if(d1 != d2)
+        cout<<"Dates are different\n";
+
+    // Difference
+    int diff = d2 - d1;
+    cout<<"Difference in days: "<<diff<<endl;
+
+    // Add days
+    Date d3 = d1 + 10;
+    cout<<"Date after adding 10 days: ";
+    d3.display();
+
+    return 0;
+}

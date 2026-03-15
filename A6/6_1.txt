@@ -1,0 +1,97 @@
+Create function for printing an array and call it from main (Employee array)
+store empid,name,sal, sort it on salary and display in sorted order of sal
+ask user whether to sort in ascending or descending order and do accordingly.
+
+
+#include <iostream>
+using namespace std;
+
+class Employee
+{
+private:
+    int empid;
+    string name;
+    float salary;
+
+public:
+    void accept()
+    {
+        cout << "Enter Employee ID: ";
+        cin >> empid;
+
+        cout << "Enter Employee Name: ";
+        cin >> name;
+
+        cout << "Enter Salary: ";
+        cin >> salary;
+    }
+
+    void display()
+    {
+        cout << empid << "\t" << name << "\t" << salary << endl;
+    }
+
+    float getSalary()
+    {
+        return salary;
+    }
+};
+
+void printArray(Employee e[], int n)
+{
+    cout << "\nEmpID\tName\tSalary\n";
+    for(int i = 0; i < n; i++)
+    {
+        e[i].display();
+    }
+}
+
+void sortSalary(Employee e[], int n, int order)
+{
+    for(int i = 0; i < n-1; i++)
+    {
+        for(int j = i+1; j < n; j++)
+        {
+            if(order == 1) // Ascending
+            {
+                if(e[i].getSalary() > e[j].getSalary())
+                {
+                    swap(e[i], e[j]);
+                }
+            }
+            else if(order == 2) // Descending
+            {
+                if(e[i].getSalary() < e[j].getSalary())
+                {
+                    swap(e[i], e[j]);
+                }
+            }
+        }
+    }
+}
+
+int main()
+{
+    int n, choice;
+
+    cout << "Enter number of employees: ";
+    cin >> n;
+
+    Employee emp[n];
+
+    for(int i = 0; i < n; i++)
+    {
+        cout << "\nEnter details of Employee " << i+1 << endl;
+        emp[i].accept();
+    }
+
+    cout << "\n1. Sort Salary Ascending\n2. Sort Salary Descending\nEnter choice: ";
+    cin >> choice;
+
+    sortSalary(emp, n, choice);
+
+    cout << "\nSorted Employee List:\n";
+    printArray(emp, n);
+
+    return 0;
+}

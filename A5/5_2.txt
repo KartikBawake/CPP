@@ -1,0 +1,107 @@
+Q2) Create Time class with data members (use operator overloading)
+hours
+minutes
+seconds
+and implement following
+• Default constructor
+• Parameterized constructor
+• Destructor
+• Function for display data
+• Function to compare two time objects
+• Function to find out difference between two time objects
+
+
+#include <iostream>
+using namespace std;
+
+class Time
+{
+private:
+    int hours;
+    int minutes;
+    int seconds;
+
+public:
+
+    // Default Constructor
+    Time()
+    {
+        hours = 0;
+        minutes = 0;
+        seconds = 0;
+    }
+
+    // Parameterized Constructor
+    Time(int h, int m, int s)
+    {
+        hours = h;
+        minutes = m;
+        seconds = s;
+    }
+
+    // Destructor
+    ~Time()
+    {
+        // optional message
+    }
+
+    // Display Function
+    void display()
+    {
+        cout << hours << " : " << minutes << " : " << seconds << endl;
+    }
+
+    // Operator to compare two times
+    bool operator==(Time t)
+    {
+        if(hours == t.hours && minutes == t.minutes && seconds == t.seconds)
+            return true;
+        else
+            return false;
+    }
+
+    // Operator to find difference between two times
+    Time operator-(Time t)
+    {
+        Time temp;
+
+        int s1 = hours*3600 + minutes*60 + seconds;
+        int s2 = t.hours*3600 + t.minutes*60 + t.seconds;
+
+        int diff = abs(s1 - s2);
+
+        temp.hours = diff / 3600;
+        diff %= 3600;
+
+        temp.minutes = diff / 60;
+        temp.seconds = diff % 60;
+
+        return temp;
+    }
+};
+
+int main()
+{
+    Time t1(5, 20, 30);
+    Time t2(3, 15, 40);
+
+    cout << "Time 1: ";
+    t1.display();
+
+    cout << "Time 2: ";
+    t2.display();
+
+    // Compare
+    if(t1 == t2)
+        cout << "Both times are equal\n";
+    else
+        cout << "Times are different\n";
+
+    // Difference
+    Time diff = t1 - t2;
+
+    cout << "Difference between times: ";
+    diff.display();
+
+    return 0;
+}

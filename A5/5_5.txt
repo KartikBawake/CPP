@@ -1,0 +1,150 @@
+5. Create Player class with data members
+name
+age
+country
+Implement followings
+• Default constructor
+• Parameterized constructor
+• Function to Sort Array of Player objects (implement as global, sorting should be one name
+and age)
+• Accept Function for data input
+• Display function for data display
+• Separate header and implementation files
+• In main function create array of player objects and pass it to Sort function and print sorted
+player list(sort on name)
+
+
+[Player.h]
+#ifndef PLAYER_H
+#define PLAYER_H
+
+#include <iostream>
+using namespace std;
+
+class Player
+{
+private:
+    string name;
+    int age;
+    string country;
+
+public:
+    // Constructors
+    Player();
+    Player(string, int, string);
+
+    // Functions
+    void accept();
+    void display();
+
+    // Getter functions for sorting
+    string getName();
+    int getAge();
+};
+
+// Global Sort Function
+void sortPlayers(Player arr[], int size);
+
+#endif
+
+
+[Player.cpp]
+#include "Player.h"
+
+// Default Constructor
+Player::Player()
+{
+    name = "";
+    age = 0;
+    country = "";
+}
+
+// Parameterized Constructor
+Player::Player(string n, int a, string c)
+{
+    name = n;
+    age = a;
+    country = c;
+}
+
+// Accept Function
+void Player::accept()
+{
+    cout << "Enter Name: ";
+    cin >> name;
+
+    cout << "Enter Age: ";
+    cin >> age;
+
+    cout << "Enter Country: ";
+    cin >> country;
+}
+
+// Display Function
+void Player::display()
+{
+    cout << "Name: " << name << endl;
+    cout << "Age: " << age << endl;
+    cout << "Country: " << country << endl;
+    cout << endl;
+}
+
+string Player::getName()
+{
+    return name;
+}
+
+int Player::getAge()
+{
+    return age;
+}
+
+// Global function to sort players by name
+void sortPlayers(Player arr[], int size)
+{
+    for(int i = 0; i < size-1; i++)
+    {
+        for(int j = i+1; j < size; j++)
+        {
+            if(arr[i].getName() > arr[j].getName())
+            {
+                Player temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+    }
+}
+
+
+[Main.cpp]
+#include "Player.h"
+
+int main()
+{
+    int n;
+
+    cout << "Enter number of players: ";
+    cin >> n;
+
+    Player arr[n];
+
+    // Accept data
+    for(int i = 0; i < n; i++)
+    {
+        cout << "\nEnter details for player " << i+1 << endl;
+        arr[i].accept();
+    }
+
+    // Sort players by name
+    sortPlayers(arr, n);
+
+    // Display sorted list
+    cout << "\nSorted Player List (by Name):\n";
+    for(int i = 0; i < n; i++)
+    {
+        arr[i].display();
+    }
+
+    return 0;
+}

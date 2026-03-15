@@ -1,0 +1,210 @@
+Write a C++ program using inheritance, runtime polymorphism and templates to calculate parking
+charges for different types of vehicles.
+
+Parking Types
+Vehicle Type: Car
+
+Fixed parking charge: Rs. 100 for first 3 hours
+
+Beyond 3 hours: Rs. 30 per hour
+
+No discount available.
+
+Vehicle Type: Truck
+
+Fixed parking charge: Rs. 200 for first 2 hours
+
+Beyond 2 hours: Rs. 50 per hour
+
+Discount available: Code TRUCK50 gives Rs. 50 off
+
+Program Requirements
+
+Use abstract base class Vehicle with a pure virtual function calculateCharge().
+
+Create derived classes Car and Truck.
+
+Use runtime polymorphism to handle both vehicle types dynamically.
+
+Implement a static data member to count how many parking receipts are generated.
+
+Use a function template to validate the discount code.
+
+Use an inline function to compute extra parking charges.
+
+Input Validation (Exception handling)
+
+Parking hours must be positive.
+
+If vehicle type is invalid, prompt again.
+Sample Input / Output
+Sample Input 1
+Enter type of Vehicle (C for Car, T for Truck): C
+Enter parking hours: 5
+Expected Output
+Vehicle type = Car
+Extra charge = Rs. 60
+Total Parking Charge = Rs. 160
+Receipts generated so far: 1
+
+Sample Input 2
+Enter type of Vehicle (C for Car, T for Truck): T
+Enter parking hours: 5
+Enter discount code if available (or press Enter to skip): TRUCK50
+Expected Output
+Vehicle type = Truck
+Extra charge = Rs. 150
+Total Charge after discount = Rs. 300
+Receipts generated so far: 2
+
+
+
+
+
+
+
+-> 
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Inline function to calculate extra charges
+inline int extraCharge(int extraHours, int rate)
+{
+    return extraHours * rate;
+}
+
+// Template function to validate discount code
+template <typename T>
+bool validateCode(T entered, T correct)
+{
+    return entered == correct;
+}
+
+// Abstract Base Class
+class Vehicle
+{
+protected:
+    int hours;
+
+public:
+    static int receipts;
+
+    Vehicle(int h)
+    {
+        if (h <= 0)
+            throw invalid_argument("Parking hours must be positive.");
+        hours = h;
+    }
+
+    virtual void calculateCharge() = 0; // pure virtual function
+};
+
+int Vehicle::receipts = 0;
+
+
+// Derived Class : Car
+class Car : public Vehicle
+{
+public:
+    Car(int h) : Vehicle(h) {}
+
+    void calculateCharge()
+    {
+        int charge = 100;
+        int extra = 0;
+
+        if (hours > 3)
+        {
+            extra = extraCharge(hours - 3, 30);
+        }
+
+        charge += extra;
+
+        receipts++;
+
+        cout << "Vehicle type = Car" << endl;
+        cout << "Extra charge = Rs. " << extra << endl;
+        cout << "Total Parking Charge = Rs. " << charge << endl;
+        cout << "Receipts generated so far: " << receipts << endl;
+    }
+};
+
+
+// Derived Class : Truck
+class Truck : public Vehicle
+{
+public:
+    Truck(int h) : Vehicle(h) {}
+
+    void calculateCharge()
+    {
+        int charge = 200;
+        int extra = 0;
+
+        if (hours > 2)
+        {
+            extra = extraCharge(hours - 2, 50);
+        }
+
+        charge += extra;
+
+        string code;
+        cout << "Enter discount code if available (or press Enter to skip): ";
+        cin >> code;
+
+        if (validateCode(code, string("TRUCK50")))
+        {
+            charge -= 50;
+        }
+
+        receipts++;
+
+        cout << "Vehicle type = Truck" << endl;
+        cout << "Extra charge = Rs. " << extra << endl;
+        cout << "Total Charge after discount = Rs. " << charge << endl;
+        cout << "Receipts generated so far: " << receipts << endl;
+    }
+};
+
+
+int main()
+{
+    try
+    {
+        char type;
+        int hours;
+
+        cout << "Enter type of Vehicle (C for Car, T for Truck): ";
+        cin >> type;
+
+        cout << "Enter parking hours: ";
+        cin >> hours;
+
+        Vehicle *v = nullptr;
+
+        if (type == 'C' || type == 'c')
+        {
+            v = new Car(hours);
+        }
+        else if (type == 'T' || type == 't')
+        {
+            v = new Truck(hours);
+        }
+        else
+        {
+            throw invalid_argument("Invalid vehicle type.");
+        }
+
+        v->calculateCharge(); // Runtime Polymorphism
+
+        delete v;
+    }
+    catch (exception &e)
+    {
+        cout << "Error: " << e.what() << endl;
+    }
+
+    return 0;
+}

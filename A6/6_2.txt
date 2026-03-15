@@ -1,0 +1,76 @@
+Create Student class and add rollNo and name in it. Create Accept() function which will take
+an array of Students as input, but add only one object at a time in the array.(hint: maintain count)
+Write one more function to display student data. This Display() function should receive Student
+array.
+
+
+#include <iostream>
+using namespace std;
+
+class Student
+{
+private:
+    int rollNo;
+    string name;
+
+public:
+    void Accept()
+    {
+        cout << "Enter Roll No: ";
+        cin >> rollNo;
+
+        cout << "Enter Name: ";
+        cin >> name;
+    }
+
+    void Display()
+    {
+        cout << rollNo << "\t" << name << endl;
+    }
+};
+
+void AcceptStudent(Student s[], int &count)
+{
+    cout << "\nEnter details of student " << count + 1 << endl;
+    s[count].Accept();
+    count++;
+}
+
+void DisplayStudent(Student s[], int count)
+{
+    cout << "\nRollNo\tName\n";
+    for(int i = 0; i < count; i++)
+    {
+        s[i].Display();
+    }
+}
+
+int main()
+{
+    Student s[50];
+    int count = 0;
+    int choice;
+
+    do
+    {
+        cout << "\n1. Add Student";
+        cout << "\n2. Display Students";
+        cout << "\n3. Exit";
+        cout << "\nEnter choice: ";
+        cin >> choice;
+
+        switch(choice)
+        {
+            case 1:
+                AcceptStudent(s, count);
+                break;
+
+            case 2:
+                DisplayStudent(s, count);
+                break;
+        }
+
+    } while(choice != 3);
+
+    return 0;
+}
